@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root {
+  --bg: 10 10 12;
+  --fg: 244 244 245;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+::selection {
+  background: rgba(255, 90, 95, 0.3);
+}
+
