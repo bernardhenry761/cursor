@@ -1,15 +1,18 @@
 import { StatusBar } from 'expo-status-bar';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+import { theme } from '@/lib/theme';
 
 export default function ModalScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Modal</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/modal.tsx" />
+      <Text style={styles.title}>Post update</Text>
+      <Text style={styles.subtitle}>Bottom sheet UI will live here.</Text>
+
+      <Pressable style={styles.closeButton} onPress={() => router.back()}>
+        <Text style={styles.closeText}>Close</Text>
+      </Pressable>
 
       {/* Use a light status bar on iOS to account for the black space above the modal */}
       <StatusBar style={Platform.OS === 'ios' ? 'light' : 'auto'} />
@@ -20,16 +23,30 @@ export default function ModalScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: theme.colors.bg,
+    padding: theme.spacing.xl,
+    gap: theme.spacing.md,
   },
   title: {
+    color: theme.colors.text,
     fontSize: 20,
-    fontWeight: 'bold',
+    fontWeight: '900',
   },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  subtitle: {
+    color: theme.colors.muted,
+    lineHeight: 20,
+  },
+  closeButton: {
+    alignSelf: 'flex-start',
+    borderRadius: theme.radius.pill,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    backgroundColor: theme.colors.surface,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+  },
+  closeText: {
+    color: theme.colors.text,
+    fontWeight: '700',
   },
 });
